@@ -8,6 +8,11 @@ class DollarController {
 }
 
 @Serializable
-data class DollarControllerResponse(
+data class AllDollarResponse(
+    val value: Int,
+)
+
+@Serializable
+data class CreateDollarRequest(
     val value: Int,
 )
