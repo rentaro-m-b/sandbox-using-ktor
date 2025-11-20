@@ -13,7 +13,7 @@ object DollarRepositoryImpl: DollarRepository {
 
     override fun allDollars(): List<Dollar> = dollars
 
-    override fun addDollar(dollar: Dollar) {
+    override fun createDollar(dollar: Dollar) {
         dollars.add(dollar)
     }
 }
