@@ -1,33 +1,16 @@
 package com.example
 
-import com.example.controller.CreateDollarRequest
-import com.example.controller.DollarController
-import io.ktor.http.*
+import com.example.controller.dollarRoutes
+import com.example.usecase.CreateDollarUseCase
+import com.example.usecase.GetAllDollarUseCase
 import io.ktor.server.application.*
-import io.ktor.server.request.*
-import io.ktor.server.response.*
 import io.ktor.server.routing.*
-import kotlinx.serialization.SerializationException
 
 fun Application.configureRouting() {
-    val controller = DollarController()
+    val getAllDollarUseCase = GetAllDollarUseCase()
+    val createDollarUseCase = CreateDollarUseCase()
 
     routing {
-        route("/dollars") {
-            get {
-                call.respond(controller.getAllDollars())
-            }
-            post {
-                try {
-                    val request = call.receive<CreateDollarRequest>()
-                    controller.createDollar(request)
-                    call.respond(HttpStatusCode.Created)
-                } catch (ex: IllegalStateException) {
-                    call.respond(HttpStatusCode.BadRequest)
-                } catch (ex: SerializationException) {
-                    call.respond(HttpStatusCode.BadRequest)
-                }
-            }
-        }
+        dollarRoutes(getAllDollarUseCase, createDollarUseCase)
     }
 }
