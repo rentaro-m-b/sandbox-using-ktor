@@ -3,14 +3,12 @@ package com.example.controller
 import com.example.domain.Dollar
 import com.example.usecase.CreateDollarUseCase
 import com.example.usecase.GetAllDollarUseCase
-import io.ktor.http.HttpStatusCode
-import io.ktor.server.request.receive
-import io.ktor.server.response.respond
-import io.ktor.server.routing.Route
-import io.ktor.server.routing.get
-import io.ktor.server.routing.post
-import io.ktor.server.routing.route
-import kotlinx.serialization.Serializable
+import io.ktor.http.HttpStatusCode.Companion.BadRequest
+import io.ktor.http.HttpStatusCode.Companion.Created
+import io.ktor.http.HttpStatusCode.Companion.OK
+import io.ktor.server.request.*
+import io.ktor.server.response.*
+import io.ktor.server.routing.*
 import kotlinx.serialization.SerializationException
 
 fun Route.dollarRoutes(
@@ -26,6 +24,7 @@ fun Route.dollarRoutes(
 fun Route.getAllDollarRoute(useCase: GetAllDollarUseCase) {
     get {
         val dollars = useCase.handle()
+        call.response.status(OK)
         call.respond(dollars.map { AllDollarResponse(it.value) })
     }
 }
@@ -35,21 +34,11 @@ fun Route.createDollarRoute(useCase: CreateDollarUseCase) {
         try {
             val request = call.receive<CreateDollarRequest>()
             useCase.handle(Dollar(request.value))
-            call.respond(HttpStatusCode.Created)
+            call.respond(Created)
         } catch (ex: IllegalStateException) {
-            call.respond(HttpStatusCode.BadRequest)
+            call.respond(BadRequest)
         } catch (ex: SerializationException) {
-            call.respond(HttpStatusCode.BadRequest)
+            call.respond(BadRequest)
         }
     }
 }
-
-@Serializable
-data class AllDollarResponse(
-    val value: Int,
-)
-
-@Serializable
-data class CreateDollarRequest(
-    val value: Int,
-)

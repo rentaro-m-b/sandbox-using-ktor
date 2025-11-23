@@ -4,12 +4,13 @@ import com.example.domain.Dollar
 import com.example.domain.DollarRepository
 
 object DollarRepositoryImpl: DollarRepository {
-    private val dollars = mutableListOf(
-        Dollar(100),
-        Dollar(110),
-        Dollar(120),
-        Dollar(150),
-    )
+    private val dollars =
+        mutableListOf(
+            Dollar(100),
+            Dollar(110),
+            Dollar(120),
+            Dollar(150),
+        )
 
     override fun allDollars(): List<Dollar> = dollars
 
